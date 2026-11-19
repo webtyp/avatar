@@ -6,7 +6,6 @@ import (
 	"bytes"
 	"go/parser"
 	"go/token"
-	"io/ioutil"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -62,7 +61,7 @@ func TestC2_CheckReference(t *testing.T) {
 func TestC3_CheckMinimal(t *testing.T) {
 	svg := `<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g id="torso-normal"></g><g id="head-normal"></g></svg>`
 
-	tmpfile, err := ioutil.TempFile("", "min.svg")
+	tmpfile, err := os.CreateTemp("", "min.svg")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -145,7 +144,7 @@ func TestC5_CLI(t *testing.T) {
 
 	svg := `<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g id="torso-normal"></g><g id="head-normal"></g></svg>`
 	svgFile := filepath.Join(dir, "min.svg")
-	if err := ioutil.WriteFile(svgFile, []byte(svg), 0644); err != nil {
+	if err := os.WriteFile(svgFile, []byte(svg), 0644); err != nil {
 		t.Fatal(err)
 	}
 

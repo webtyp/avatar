@@ -123,9 +123,10 @@ func (a *Avatar) apply() {
 	case Greeting, Listen, Think, Fatigue:
 		mouthVariant = actVariant
 	}
-	if a.yawnStep == 1 || a.yawnStep == 3 {
+	switch a.yawnStep {
+	case 1, 3:
 		mouthVariant = variantTalkO
-	} else if a.yawnStep == 2 {
+	case 2:
 		mouthVariant = variantAstonishment
 	}
 
@@ -145,11 +146,12 @@ func (a *Avatar) apply() {
 
 	// extras static
 	if act == Idle {
-		if emo == Sad {
+		switch emo {
+		case Sad:
 			a.extraSig.Set(a.catalog.extrasDrop)
-		} else if emo == Astonished {
+		case Astonished:
 			a.extraSig.Set(a.catalog.extrasMarks)
-		} else {
+		default:
 			a.extraSig.Set("")
 		}
 	} else {
