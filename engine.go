@@ -2,7 +2,7 @@ package avatar
 
 import (
 	"math/rand"
-	"webtyp.com/time"
+	"webtyp.com/dom"
 )
 
 func (a *Avatar) Speak(text string) {
@@ -17,7 +17,7 @@ func (a *Avatar) Speak(text string) {
 		millis = 1200
 	}
 
-	a.timer = time.AfterFunc(millis, func() {
+	a.timer, _ = dom.AfterFunc(millis, func() {
 		if a.activity == Speak {
 			a.Stop()
 		}
@@ -34,7 +34,7 @@ func (a *Avatar) yawn() {
 	a.yawnStep = 1
 	a.apply()
 
-	a.timer = time.AfterFunc(1500, func() {
+	a.timer, _ = dom.AfterFunc(1500, func() {
 		if a.activity != Fatigue {
 			return
 		}
@@ -42,7 +42,7 @@ func (a *Avatar) yawn() {
 		a.yawnStep = 2
 		a.apply()
 
-		a.timer = time.AfterFunc(2000, func() {
+		a.timer, _ = dom.AfterFunc(2000, func() {
 			if a.activity != Fatigue {
 				return
 			}
@@ -50,7 +50,7 @@ func (a *Avatar) yawn() {
 			a.yawnStep = 3
 			a.apply()
 
-			a.timer = time.AfterFunc(2000, func() {
+			a.timer, _ = dom.AfterFunc(2000, func() {
 				if a.activity != Fatigue {
 					return
 				}
@@ -64,7 +64,7 @@ func (a *Avatar) yawn() {
 }
 
 func (a *Avatar) scheduleYawn() {
-	a.timer = time.AfterFunc(10000+rand.Intn(20001), a.yawn)
+	a.timer, _ = dom.AfterFunc(10000+rand.Intn(20001), a.yawn)
 }
 
 func (a *Avatar) apply() {
