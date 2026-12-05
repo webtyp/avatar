@@ -16,8 +16,8 @@ require (
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/color v0.1.2 // indirect
 	webtyp.com/escape v0.1.0 // indirect
-	webtyp.com/fmt v1.0.2 // indirect
+	webtyp.com/fmt v1.0.3 // indirect
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/model v0.2.12 // indirect
+	webtyp.com/model v0.2.30 // indirect
 )
