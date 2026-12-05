@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/css v0.4.38
-	webtyp.com/dom v0.13.34
+	webtyp.com/dom v0.13.35
 	webtyp.com/svg v0.3.30
 	webtyp.com/time v0.6.7
 	webtyp.com/widget v0.6.59
