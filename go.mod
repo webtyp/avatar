@@ -19,5 +19,5 @@ require (
 	webtyp.com/fmt v1.0.3 // indirect
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/model v0.2.31 // indirect
+	webtyp.com/model v0.2.32 // indirect
 )
